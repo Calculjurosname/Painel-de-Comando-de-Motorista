@@ -202,7 +202,17 @@ td{padding:11px 12px;border-bottom:1px solid rgba(51,65,85,.5)}
       <button class="filter-pill" onclick="switchConfigSub('metas',this)">Metas & Gráfico</button>
     </div>
 
-    <div id="sub-veiculo" class="sub-content active">
+        <div id="sub-veiculo" class="sub-content active">
+      <div class="card">
+        <div class="card-title"><span>Consulta Tabela FIPE Oficial</span><span id="fipe-month-badge" style="color:var(--green);font-size:10px">Tempo Real</span></div>
+        <div class="form-row form-group" style="grid-template-columns:1fr 2fr">
+          <div><label>Tipo</label><select id="fipe-type" onchange="loadFipeBrands()"><option value="carros">Carros</option><option value="motos">Motos</option></select></div>
+          <div><label>Marca</label><select id="fipe-brand" onchange="loadFipeModels()"><option value="">Carregando...</option></select></div>
+        </div>
+        <div class="form-group"><label>Modelo</label><select id="fipe-model" onchange="loadFipeYears()"><option value="">Selecione a marca</option></select></div>
+        <div class="form-group"><label>Ano & Combustível (FIPE)</label><select id="fipe-year" onchange="fetchFipePrice()"><option value="">Selecione o modelo</option></select></div>
+      </div>
+
       <form id="config-form">
         <div class="card">
           <div class="card-title">Identificação & Custos Base</div>
@@ -225,8 +235,12 @@ td{padding:11px 12px;border-bottom:1px solid rgba(51,65,85,.5)}
             <label>Estado (Regra Isenção)</label>
             <select id="calc-state" onchange="calcSmartIPVA()">
               <option value="RJ">RJ (Isenção 15 anos)</option>
-              <option value="ES_RS_BA">ES / RS / BA (15 anos)</option>
-              <option value="SP_MG_PR">SP / MG / PR (20 anos)</option>
+              <option value="SP">SP (Isenção 20 anos)</option>
+              <option value="MG">MG (Isenção 20 anos)</option>
+              <option value="ES">ES (Isenção 15 anos)</option>
+              <option value="RS">RS (Isenção 15 anos)</option>
+              <option value="BA">BA (Isenção 15 anos)</option>
+              <option value="PR">PR (Isenção 20 anos)</option>
               <option value="OUTROS">Outros Estados (20 anos)</option>
             </select>
           </div>
@@ -246,7 +260,10 @@ td{padding:11px 12px;border-bottom:1px solid rgba(51,65,85,.5)}
           <div><label>Dias Trab./Mês</label><input type="number" id="calc-days" value="24" oninput="calcSmartIPVA()" /></div>
         </div>
         <div id="ipva-summary" class="ipva-result-box">Preencha o Ano acima e a FIPE para simular IPVA e rateio diário.</div>
-        <button type="button" class="btn btn-blue" onclick="applySmartCost()">Aplicar no Custo Fixo/Dia</button>
+        <div class="form-row">
+          <button type="button" class="btn btn-blue" onclick="applySmartCost()">Aplicar Custo/Dia</button>
+          <button type="button" class="btn btn-secondary" id="btn-sefaz" onclick="openSefazPortal()">Portal SEFAZ-RJ ↗</button>
+        </div>
       </div>
     </div>
 
