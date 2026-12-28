@@ -210,7 +210,10 @@ td{padding:11px 12px;border-bottom:1px solid rgba(51,65,85,.5)}
           <div><label>Marca</label><select id="fipe-brand" onchange="loadFipeModels()"><option value="">Carregando...</option></select></div>
         </div>
         <div class="form-group"><label>Modelo</label><select id="fipe-model" onchange="loadFipeYears()"><option value="">Selecione a marca</option></select></div>
-        <div class="form-group"><label>Ano & Combustível (FIPE)</label><select id="fipe-year" onchange="fetchFipePrice()"><option value="">Selecione o modelo</option></select></div>
+                <div class="form-row form-group">
+          <div><label>Ano & Combustível (FIPE)</label><select id="fipe-year" onchange="fetchFipePrice()"><option value="">Selecione o modelo</option></select></div>
+          <div><label>Valor Tabela FIPE</label><div id="fipe-price-display" style="background:var(--bg-input);border:1px solid rgba(16,185,129,.4);color:var(--green);padding:11px;border-radius:12px;font-size:14px;font-weight:800;text-align:center">R$ --</div></div>
+        </div>
       </div>
 
       <form id="config-form">
