@@ -211,7 +211,7 @@ td{padding:11px 12px;border-bottom:1px solid rgba(51,65,85,.5)}
 
 <script>
 const STORAGE_ENTRIES='driverpro_cobalt_entries_v2',STORAGE_CONFIG='driverpro_cobalt_config_v2';
-let config=JSON.parse(localStorage.getItem(STORAGE_CONFIG))||{vehicleName:"Cobalt 1.8 LTZ '17",maintPerKm:0.18,fixedPerDay:15,metaDia:250,metaSem:1500,metaMes:6000};
+let config=JSON.parse(localStorage.getItem(STORAGE_CONFIG))||{vehicleName:"",maintPerKm:0.18,fixedPerDay:15,metaDia:250,metaSem:1500,metaMes:6000};
 let entries=JSON.parse(localStorage.getItem(STORAGE_ENTRIES))||[],currentDashPeriod='hoje';
 document.addEventListener('DOMContentLoaded',()=>{document.getElementById('header-date').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'short',year:'numeric'});document.getElementById('in-date').value=getTodayISO();updateFuelUnitLabel();loadConfigInputs();renderAll()});
 function getTodayISO(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().split('T')[0]}
