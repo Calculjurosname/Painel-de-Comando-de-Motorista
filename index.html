@@ -191,7 +191,7 @@ td{padding:11px 12px;border-bottom:1px solid rgba(51,65,85,.5)}
     <form id="config-form">
       <div class="card">
         <div class="card-title">Veículo & Custos Reais</div>
-<div class="form-group"><label>Modelo do Veículo (Carro ou Moto)</label><input type="text" id="cfg-vehicle" placeholder="Ex: Onix 1.0, Ford Ka ou Honda CG 160" required /></div>
+<div class="form-row form-group" style="grid-template-columns:2fr 1fr"><div><label>Modelo (Carro/Moto)</label><input type="text" id="cfg-vehicle" placeholder="Ex: Cobalt 1.8 LTZ" /></div><div><label>Ano</label><input type="number" id="cfg-year" placeholder="2017" min="1980" max="2030" /></div></div>
         <div class="form-row form-group">
           <div><label>Manutenção/Desgaste (R$/km)</label><input type="number" step="0.01" id="cfg-maint" required /></div>
           <div><label>Custo Fixo/Dia (IPVA/Seguro)</label><input type="number" step="0.01" id="cfg-fixed" required /></div>
@@ -218,7 +218,10 @@ td{padding:11px 12px;border-bottom:1px solid rgba(51,65,85,.5)}
   <div class="modal-box">
     <div class="modal-title">Identificação do Veículo</div>
     <div class="modal-sub">Informe o modelo e ano do carro ou moto que você utiliza nas corridas.</div>
-    <input type="text" id="modal-vehicle-input" placeholder="Ex: Cobalt 1.8 LTZ '17 ou CG 160" />
+        <div class="form-row" style="grid-template-columns:2fr 1fr">
+      <div><label>Modelo</label><input type="text" id="modal-vehicle-input" placeholder="Ex: Cobalt 1.8 LTZ" /></div>
+      <div><label>Ano</label><input type="number" id="modal-year-input" placeholder="2017" min="1980" max="2030" /></div>
+    </div>
     <div class="modal-actions">
       <button type="button" class="btn btn-secondary" onclick="closeVehicleModal()">Cancelar</button>
       <button type="button" class="btn btn-primary" onclick="saveVehicleModal()">Salvar</button>
