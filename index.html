@@ -3,23 +3,24 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>DriverPro • Cobalt 1.8 LTZ</title>
+<title>DriverPro • Painel do Motorista</title>
 <style>
 :root{--bg-app:#0F172A;--bg-card:#1E293B;--bg-input:#0B1120;--border:#334155;--text-main:#F8FAFC;--text-muted:#94A3B8;--green:#10B981;--green-bg:rgba(16,185,129,.15);--red:#EF4444;--red-bg:rgba(239,68,68,.15);--blue:#3B82F6;--amber:#F59E0B;--purple:#8B5CF6}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Plus Jakarta Sans',sans-serif;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg-app);color:var(--text-main);padding-bottom:88px;font-variant-numeric:tabular-nums}
 header{background:linear-gradient(180deg,#1E293B 0%,rgba(15,23,42,.95) 100%);padding:18px 20px 14px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;backdrop-filter:blur(10px)}
 .header-top{display:flex;justify-content:space-between;align-items:center}
-.car-badge{background:rgba(59,130,246,.15);color:#60A5FA;border:1px solid rgba(59,130,246,.3);font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px}
+.car-badge{background:rgba(59,130,246,.15);color:#60A5FA;border:1px solid rgba(59,130,246,.3);font-size:11px;font-weight:700;padding:5px 11px;border-radius:999px;cursor:pointer}
 header h1{font-size:20px;font-weight:800;letter-spacing:-.5px}
 header p{font-size:12px;color:var(--text-muted);margin-top:2px}
 .container{padding:16px;max-width:600px;margin:0 auto}
-.tab-content{display:none;animation:fadeIn .2s ease}
-.tab-content.active{display:block}
+.tab-content,.sub-content{display:none;animation:fadeIn .2s ease}
+.tab-content.active,.sub-content.active{display:block}
 @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 .card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 4px 20px rgba(0,0,0,.2)}
 .card-title{font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
-.hero-card{background:linear-gradient(135deg,#1E293B 0%,#0F172A 100%);border:1px solid #334155}
+
+  .hero-card{background:linear-gradient(135deg,#1E293B 0%,#0F172A 100%);border:1px solid #334155}
 .hero-label{font-size:13px;color:var(--text-muted);font-weight:600}
 .hero-value{font-size:34px;font-weight:800;color:var(--green);margin:4px 0 14px;letter-spacing:-1px}
 .hero-value.negative{color:var(--red)}
@@ -35,7 +36,7 @@ header p{font-size:12px;color:var(--text-muted);margin-top:2px}
 .kpi-item{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:12px 8px;text-align:center}
 .kpi-item strong{display:block;font-size:14px;font-weight:800;color:var(--text-main);margin-bottom:2px}
 .kpi-item span{font-size:11px;color:var(--text-muted)}
-.goal-row{margin-bottom:14px}.goal-row:last-child{margin-bottom:0}
+.goal-row{margin-bottom:16px}.goal-row:last-child{margin-bottom:0}
 .goal-header{display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:6px}
 .progress-track{width:100%;height:10px;background:var(--bg-input);border-radius:999px;overflow:hidden;border:1px solid var(--border)}
 .progress-fill{height:100%;border-radius:999px;transition:width .4s ease}
@@ -43,18 +44,23 @@ header p{font-size:12px;color:var(--text-muted);margin-top:2px}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 label{display:block;font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:5px}
-input,select{width:100%;background:var(--bg-input);border:1px solid var(--border);color:var(--text-main);padding:12px;border-radius:12px;font-size:15px;font-weight:600;outline:none}
+input,select{width:100%;background:var(--bg-input);border:1px solid var(--border);color:var(--text-main);padding:11px;border-radius:12px;font-size:14px;font-weight:600;outline:none}
 input:focus,select:focus{border-color:var(--blue)}
+.sec-fuel-box{background:rgba(245,158,11,.06);border:1px dashed rgba(245,158,11,.35);border-radius:12px;padding:12px;margin-bottom:12px}
+.ipva-result-box{background:var(--bg-input);border:1px solid var(--border);border-radius:12px;padding:12px;margin-top:10px;margin-bottom:12px;font-size:12px}
+.exempt-badge{display:inline-block;background:var(--green-bg);color:var(--green);border:1px solid rgba(16,185,129,.4);padding:4px 8px;border-radius:8px;font-size:11px;font-weight:700;margin-bottom:8px}
 .app-tag{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
 .fuel-badge{display:inline-block;padding:2px 6px;border-radius:6px;font-size:10px;font-weight:700;background:rgba(245,158,11,.18);color:var(--amber);border:1px solid rgba(245,158,11,.3)}
-.btn{width:100%;padding:14px;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn{width:100%;padding:13px;border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .btn:active{transform:scale(.98)}
 .btn-primary{background:var(--green);color:#06281E}
+.btn-blue{background:var(--blue);color:#fff}
 .btn-secondary{background:var(--bg-input);color:var(--text-main);border:1px solid var(--border)}
+.btn-sm{padding:7px 10px;font-size:11px;border-radius:8px;width:auto}
 .btn-danger{background:var(--red-bg);color:var(--red);border:1px solid rgba(239,68,68,.3);padding:6px 10px;font-size:12px;width:auto;border-radius:8px}
-.filter-pills{display:flex;gap:6px;margin-bottom:12px;background:var(--bg-input);padding:4px;border-radius:12px;border:1px solid var(--border)}
+.filter-pills{display:flex;gap:6px;margin-bottom:14px;background:var(--bg-input);padding:4px;border-radius:12px;border:1px solid var(--border)}
 .filter-pill{flex:1;padding:8px 4px;border:none;background:transparent;color:var(--text-muted);font-size:12px;font-weight:700;border-radius:8px;cursor:pointer}
-.filter-pill.active{background:var(--bg-card);color:var(--text-main)}
+.filter-pill.active{background:var(--bg-card);color:var(--text-main);box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .table-wrapper{overflow-x:auto;border-radius:12px;border:1px solid var(--border)}
 table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
 th{background:var(--bg-input);color:var(--text-muted);font-weight:700;text-align:left;padding:10px 12px;border-bottom:1px solid var(--border)}
@@ -70,7 +76,7 @@ td{padding:11px 12px;border-bottom:1px solid rgba(51,65,85,.5)}
 .nav-btn.active{color:var(--green)}
 #toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-100px);background:var(--green);color:#06281E;padding:10px 20px;border-radius:999px;font-weight:700;font-size:13px;z-index:999;transition:transform .3s ease}
 #toast.show{transform:translateX(-50%) translateY(0)}
-  .modal-overlay{position:fixed;inset:0;background:rgba(2,6,23,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;z-index:200;animation:fadeIn .2s ease}
+.modal-overlay{position:fixed;inset:0;background:rgba(2,6,23,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;z-index:200;animation:fadeIn .2s ease}
 .modal-overlay.show{display:flex}
 .modal-box{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:20px;width:100%;max-width:380px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
 .modal-title{font-size:17px;font-weight:800;color:var(--text-main);margin-bottom:4px}
@@ -79,11 +85,12 @@ td{padding:11px 12px;border-bottom:1px solid rgba(51,65,85,.5)}
 </style>
 </head>
 <body>
-<div id="toast">Salvo com sucesso!</div>
+
+  <div id="toast">Salvo com sucesso!</div>
 <header>
   <div class="header-top">
     <div><h1>Painel do Motorista</h1><p id="header-date">Carregando...</p></div>
-    <span class="car-badge" id="car-badge-text" onclick="editVehicleName()" style="cursor:pointer" title="Toque para alterar o veículo">+ Definir Veículo</span>
+    <span class="car-badge" id="car-badge-text" onclick="editVehicleName()">+ Definir veículo</span>
   </div>
 </header>
 <div class="container">
@@ -127,6 +134,7 @@ td{padding:11px 12px;border-bottom:1px solid rgba(51,65,85,.5)}
       <div class="goal-row"><div class="goal-header"><span>Meta Mensal (<span id="lbl-meta-mes">R$ 6.000</span>)</span><span id="pct-meta-mes" style="color:var(--purple)">0%</span></div><div class="progress-track"><div class="progress-fill" id="bar-meta-mes" style="width:0%;background:var(--purple)"></div></div></div>
     </div>
   </section>
+
   <section id="tab-lancar" class="tab-content">
     <form id="entry-form">
       <div class="card">
@@ -149,18 +157,25 @@ td{padding:11px 12px;border-bottom:1px solid rgba(51,65,85,.5)}
         </div>
         <div class="card-title" style="margin-top:16px">Abastecimento & Custos Diretos</div>
         <div class="form-row-3 form-group">
-          <div><label>Combustível</label><select id="in-fuel-type" onchange="updateFuelUnitLabel()"><option value="GNV">GNV</option><option value="Etanol">Etanol</option><option value="Gasolina">Gasolina</option><option value="Misto">Misto</option></select></div>
+          <div><label>Principal</label><select id="in-fuel-type" onchange="updateFuelUnitLabel()"><option value="GNV">GNV</option><option value="Etanol">Etanol</option><option value="Gasolina">Gasolina</option></select></div>
           <div><label>Gasto (R$)</label><input type="number" step="0.01" id="in-fuel" placeholder="0,00" /></div>
           <div><label id="lbl-fuel-vol">Volume (m³)</label><input type="number" step="0.01" id="in-fuel-vol" placeholder="Ex: 16.0" /></div>
         </div>
-        <div class="form-group"><label>Alimentação / Lavagem / Outros Custos (R$)</label><input type="number" step="0.01" id="in-extra" placeholder="0,00" /></div>
-        <p style="font-size:11px;color:var(--text-muted);margin-bottom:14px">* O app descontará automaticamente a reserva de manutenção/km e custo fixo diário configurados na aba Config.</p>
+        <div id="sec-fuel-container" class="sec-fuel-box">
+          <div style="font-size:11px;font-weight:700;color:var(--amber);margin-bottom:8px">+ COMBUSTÍVEL LÍQUIDO (PARTIDA / APOIO OPCIONAL)</div>
+          <div class="form-row-3">
+            <div><label>Líquido</label><select id="in-sec-type"><option value="Etanol">Etanol</option><option value="Gasolina">Gasolina</option></select></div>
+            <div><label>Gasto (R$)</label><input type="number" step="0.01" id="in-sec-fuel" placeholder="0,00" /></div>
+            <div><label>Litros</label><input type="number" step="0.01" id="in-sec-vol" placeholder="Opcional" /></div>
+          </div>
+        </div>
+        <div class="form-group"><label>Alimentação / Lavagem / Reteste / Outros (R$)</label><input type="number" step="0.01" id="in-extra" placeholder="0,00" /></div>
         <button type="submit" class="btn btn-primary">Salvar Fechamento do Dia</button>
       </div>
     </form>
   </section>
 
-  <section id="tab-tabela" class="tab-content">
+    <section id="tab-tabela" class="tab-content">
     <div class="card">
       <div class="card-title"><span>Histórico Detalhado</span><span id="table-count" style="color:var(--blue)">0 dias</span></div>
       <div class="table-wrapper">
@@ -179,48 +194,128 @@ td{padding:11px 12px;border-bottom:1px solid rgba(51,65,85,.5)}
       <div><label style="margin-top:8px">Restaurar Backup (.json)</label><input type="file" id="import-file" accept=".json" onchange="importJSON(event)" style="font-size:12px;padding:8px" /></div>
     </div>
   </section>
+
   <section id="tab-config" class="tab-content">
-    <div class="card">
-      <div class="card-title">Últimos 7 Lançamentos (Bruto vs. Lucro)</div>
-      <div class="bar-chart" id="weekly-chart"></div>
-      <div style="display:flex;justify-content:center;gap:16px;margin-top:10px;font-size:11px;color:var(--text-muted)">
-        <span><i class="app-tag" style="background:var(--blue)"></i>Bruto</span>
-        <span><i class="app-tag" style="background:var(--green)"></i>Lucro Real</span>
+    <div class="filter-pills">
+      <button class="filter-pill active" onclick="switchConfigSub('veiculo',this)">Veículo & IPVA</button>
+      <button class="filter-pill" onclick="switchConfigSub('manut',this)">Manutenção</button>
+      <button class="filter-pill" onclick="switchConfigSub('metas',this)">Metas & Gráfico</button>
+    </div>
+
+    <div id="sub-veiculo" class="sub-content active">
+      <form id="config-form">
+        <div class="card">
+          <div class="card-title">Identificação & Custos Base</div>
+          <div class="form-row form-group" style="grid-template-columns:2fr 1fr">
+            <div><label>Modelo (Carro/Moto)</label><input type="text" id="cfg-vehicle" placeholder="Ex: Cobalt 1.8 LTZ" /></div>
+            <div><label>Ano</label><input type="number" id="cfg-year" placeholder="2017" oninput="calcSmartIPVA()" /></div>
+          </div>
+          <div class="form-row form-group">
+            <div><label>Manutenção/Desgaste (R$/km)</label><input type="number" step="0.01" id="cfg-maint" required /></div>
+            <div><label>Custo Fixo/Dia (IPVA/Seguro)</label><input type="number" step="0.01" id="cfg-fixed" required /></div>
+          </div>
+          <button type="submit" class="btn btn-primary">Salvar Configurações</button>
+        </div>
+      </form>
+
+      <div class="card">
+        <div class="card-title">Calculadora Inteligente de IPVA & Custos Anuais</div>
+        <div class="form-row form-group">
+          <div>
+            <label>Estado (Regra Isenção)</label>
+            <select id="calc-state" onchange="calcSmartIPVA()">
+              <option value="RJ">RJ (Isenção 15 anos)</option>
+              <option value="ES_RS_BA">ES / RS / BA (15 anos)</option>
+              <option value="SP_MG_PR">SP / MG / PR (20 anos)</option>
+              <option value="OUTROS">Outros Estados (20 anos)</option>
+            </select>
+          </div>
+          <div>
+            <label>Categoria / Combustível</label>
+            <select id="calc-cat" onchange="calcSmartIPVA()">
+              <option value="GNV_RJ">Carro • GNV Regularizado (1,5%)</option>
+              <option value="FLEX">Carro • Flex / Gasolina (4%)</option>
+              <option value="MOTO">Moto (2%)</option>
+              <option value="ISENTO">Alugado / Isento (0%)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-3 form-group">
+          <div><label>Valor FIPE (R$)</label><input type="number" id="calc-fipe" placeholder="46500" oninput="calcSmartIPVA()" /></div>
+          <div><label>Seguro+Vist. GNV/Ano</label><input type="number" id="calc-annual" placeholder="2800" oninput="calcSmartIPVA()" /></div>
+          <div><label>Dias Trab./Mês</label><input type="number" id="calc-days" value="24" oninput="calcSmartIPVA()" /></div>
+        </div>
+        <div id="ipva-summary" class="ipva-result-box">Preencha o Ano acima e a FIPE para simular IPVA e rateio diário.</div>
+        <button type="button" class="btn btn-blue" onclick="applySmartCost()">Aplicar no Custo Fixo/Dia</button>
       </div>
     </div>
-    <form id="config-form">
+
+    <div id="sub-manut" class="sub-content">
       <div class="card">
-        <div class="card-title">Veículo & Custos Reais</div>
-<div class="form-row form-group" style="grid-template-columns:2fr 1fr"><div><label>Modelo (Carro/Moto)</label><input type="text" id="cfg-vehicle" placeholder="Ex: Cobalt 1.8 LTZ" /></div><div><label>Ano</label><input type="number" id="cfg-year" placeholder="2017" min="1980" max="2030" /></div></div>
-        <div class="form-row form-group">
-          <div><label>Manutenção/Desgaste (R$/km)</label><input type="number" step="0.01" id="cfg-maint" required /></div>
-          <div><label>Custo Fixo/Dia (IPVA/Seguro)</label><input type="number" step="0.01" id="cfg-fixed" required /></div>
+        <div class="card-title"><span>Controle Preventivo por KM</span><span id="maint-total-km" style="color:#60A5FA">0 km totais</span></div>
+        <div class="goal-row">
+          <div class="goal-header"><span>Troca de Óleo & Filtro</span><span id="oil-status" style="color:var(--green)">0 / 5.000 km</span></div>
+          <div class="progress-track" style="margin-bottom:8px"><div class="progress-fill" id="oil-bar" style="width:0%;background:var(--green)"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-muted)">Intervalo: <input type="number" id="cfg-oil-int" style="width:82px;padding:6px;font-size:12px" onchange="saveMaintIntervals()" /> km</div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="resetMaint('oil')">Zerar após troca</button>
+          </div>
         </div>
-        <div class="card-title" style="margin-top:16px">Metas de Lucro Líquido (R$)</div>
-        <div class="form-row-3 form-group">
-          <div><label>Diária</label><input type="number" step="1" id="cfg-meta-dia" required /></div>
-          <div><label>Semanal</label><input type="number" step="1" id="cfg-meta-sem" required /></div>
-          <div><label>Mensal</label><input type="number" step="1" id="cfg-meta-mes" required /></div>
+        <div class="goal-row" style="padding-top:12px;border-top:1px solid var(--border)">
+          <div class="goal-header"><span>Revisão Kit GNV / Velas / Cabos</span><span id="gnv-status" style="color:var(--blue)">0 / 10.000 km</span></div>
+          <div class="progress-track" style="margin-bottom:8px"><div class="progress-fill" id="gnv-bar" style="width:0%;background:var(--blue)"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-muted)">Intervalo: <input type="number" id="cfg-gnv-int" style="width:82px;padding:6px;font-size:12px" onchange="saveMaintIntervals()" /> km</div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="resetMaint('gnv')">Zerar após revisão</button>
+          </div>
         </div>
-        <button type="submit" class="btn btn-primary">Salvar Configurações</button>
+        <div class="goal-row" style="padding-top:12px;border-top:1px solid var(--border)">
+          <div class="goal-header"><span>Pastilhas de Freio / Pneus</span><span id="brake-status" style="color:var(--amber)">0 / 20.000 km</span></div>
+          <div class="progress-track" style="margin-bottom:8px"><div class="progress-fill" id="brake-bar" style="width:0%;background:var(--amber)"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-muted)">Intervalo: <input type="number" id="cfg-brake-int" style="width:82px;padding:6px;font-size:12px" onchange="saveMaintIntervals()" /> km</div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="resetMaint('brake')">Zerar após revisão</button>
+          </div>
+        </div>
       </div>
-    </form>
+    </div>
+
+    <div id="sub-metas" class="sub-content">
+      <div class="card">
+        <div class="card-title">Últimos 7 Lançamentos (Bruto vs. Lucro)</div>
+        <div class="bar-chart" id="weekly-chart"></div>
+        <div style="display:flex;justify-content:center;gap:16px;margin-top:10px;font-size:11px;color:var(--text-muted)">
+          <span><i class="app-tag" style="background:var(--blue)"></i>Bruto</span>
+          <span><i class="app-tag" style="background:var(--green)"></i>Lucro Real</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Metas de Lucro Líquido (R$)</div>
+        <div class="form-row-3 form-group">
+          <div><label>Diária</label><input type="number" step="1" id="cfg-meta-dia" /></div>
+          <div><label>Semanal</label><input type="number" step="1" id="cfg-meta-sem" /></div>
+          <div><label>Mensal</label><input type="number" step="1" id="cfg-meta-mes" /></div>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="saveMetasOnly()">Salvar Metas</button>
+      </div>
+    </div>
   </section>
 </div>
 
-<nav class="bottom-nav">
+  <nav class="bottom-nav">
   <button class="nav-btn active" onclick="switchTab('inicio',this)"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg><span>Início</span></button>
   <button class="nav-btn" onclick="switchTab('lancar',this)"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>Lançar</span></button>
   <button class="nav-btn" onclick="switchTab('tabela',this)"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg><span>Tabela</span></button>
   <button class="nav-btn" onclick="switchTab('config',this)"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span>Config</span></button>
 </nav>
+
 <div id="vehicle-modal" class="modal-overlay" onclick="if(event.target===this)closeVehicleModal()">
   <div class="modal-box">
     <div class="modal-title">Identificação do Veículo</div>
     <div class="modal-sub">Informe o modelo e ano do carro ou moto que você utiliza nas corridas.</div>
-        <div class="form-row" style="grid-template-columns:2fr 1fr">
+    <div class="form-row" style="grid-template-columns:2fr 1fr">
       <div><label>Modelo</label><input type="text" id="modal-vehicle-input" placeholder="Ex: Cobalt 1.8 LTZ" /></div>
-      <div><label>Ano</label><input type="number" id="modal-year-input" placeholder="2017" min="1980" max="2030" /></div>
+      <div><label>Ano</label><input type="number" id="modal-year-input" placeholder="2017" /></div>
     </div>
     <div class="modal-actions">
       <button type="button" class="btn btn-secondary" onclick="closeVehicleModal()">Cancelar</button>
@@ -231,32 +326,42 @@ td{padding:11px 12px;border-bottom:1px solid rgba(51,65,85,.5)}
 
 <script>
 const STORAGE_ENTRIES='driverpro_cobalt_entries_v2',STORAGE_CONFIG='driverpro_cobalt_config_v2';
-let config=JSON.parse(localStorage.getItem(STORAGE_CONFIG))||{vehicleName:"",vehicleYear:"",maintPerKm:0.18,fixedPerDay:15,metaDia:250,metaSem:1500,metaMes:6000};
-let entries=JSON.parse(localStorage.getItem(STORAGE_ENTRIES))||[],currentDashPeriod='hoje';
-document.addEventListener('DOMContentLoaded',()=>{document.getElementById('header-date').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'short',year:'numeric'});document.getElementById('in-date').value=getTodayISO();updateFuelUnitLabel();loadConfigInputs();renderAll()});
+let config=Object.assign({vehicleName:"",vehicleYear:"",maintPerKm:0.18,fixedPerDay:15,metaDia:250,metaSem:1500,metaMes:6000,oilInt:5000,gnvInt:10000,brakeInt:20000,oilBaseKm:0,gnvBaseKm:0,brakeBaseKm:0,calcState:"RJ",calcCat:"GNV_RJ",calcFipe:"",calcAnnual:"",calcDays:24},JSON.parse(localStorage.getItem(STORAGE_CONFIG))||{});
+let entries=JSON.parse(localStorage.getItem(STORAGE_ENTRIES))||[],currentDashPeriod='hoje',lastSuggestedFixed=0;
+document.addEventListener('DOMContentLoaded',()=>{document.getElementById('header-date').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'short',year:'numeric'});document.getElementById('in-date').value=getTodayISO();updateFuelUnitLabel();loadConfigInputs();calcSmartIPVA();renderAll()});
 function getTodayISO(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().split('T')[0]}
 function formatBRL(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
 function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
-function updateFuelUnitLabel(){const t=document.getElementById('in-fuel-type').value,l=document.getElementById('lbl-fuel-vol'),i=document.getElementById('in-fuel-vol');if(t==='GNV'){l.textContent='Volume (m³)';i.placeholder='Ex: 16.0'}else if(t==='Misto'){l.textContent='Vol. (m³/L)';i.placeholder='Opcional'}else{l.textContent='Volume (Litros)';i.placeholder='Ex: 25.0'}}
-function switchTab(id,btn){document.querySelectorAll('.tab-content').forEach(e=>e.classList.remove('active'));document.querySelectorAll('.nav-btn').forEach(e=>e.classList.remove('active'));document.getElementById('tab-'+id).classList.add('active');btn.classList.add('active');if(id==='config')renderChart()}
-document.getElementById('entry-form').addEventListener('submit',e=>{e.preventDefault();const uber=parseFloat(document.getElementById('in-uber').value)||0,app99=parseFloat(document.getElementById('in-99').value)||0,outros=parseFloat(document.getElementById('in-outros').value)||0,km=parseFloat(document.getElementById('in-km').value)||0,hours=parseFloat(document.getElementById('in-hours').value)||0,acc=parseInt(document.getElementById('in-accepted').value)||0,comp=parseInt(document.getElementById('in-completed').value)||0,fuelType=document.getElementById('in-fuel-type').value,fuel=parseFloat(document.getElementById('in-fuel').value)||0,fuelVol=parseFloat(document.getElementById('in-fuel-vol').value)||0,extra=parseFloat(document.getElementById('in-extra').value)||0,date=document.getElementById('in-date').value,gross=uber+app99+outros,wearCost=km*config.maintPerKm,totalCost=fuel+extra+wearCost+config.fixedPerDay,net=gross-totalCost;entries.unshift({id:Date.now(),date,uber,app99,outros,gross,km,hours,acc,comp,fuelType,fuel,fuelVol,extra,wearCost,fixedCost:config.fixedPerDay,totalCost,net});entries.sort((a,b)=>b.date.localeCompare(a.date));localStorage.setItem(STORAGE_ENTRIES,JSON.stringify(entries));e.target.reset();document.getElementById('in-date').value=getTodayISO();updateFuelUnitLabel();renderAll();showToast('Expediente salvo!');switchTab('inicio',document.querySelectorAll('.nav-btn')[0])});
+function updateFuelUnitLabel(){const t=document.getElementById('in-fuel-type').value,l=document.getElementById('lbl-fuel-vol'),i=document.getElementById('in-fuel-vol'),sec=document.getElementById('sec-fuel-container');if(t==='GNV'){l.textContent='Volume (m³)';i.placeholder='Ex: 16.0';sec.style.display='block'}else{l.textContent='Volume (Litros)';i.placeholder='Ex: 25.0';sec.style.display='none'}}
+function switchTab(id,btn){document.querySelectorAll('.tab-content').forEach(e=>e.classList.remove('active'));document.querySelectorAll('.nav-btn').forEach(e=>e.classList.remove('active'));document.getElementById('tab-'+id).classList.add('active');btn.classList.add('active');if(id==='config'){renderChart();renderMaint()}}
+function switchConfigSub(subId,btn){document.querySelectorAll('.sub-content').forEach(e=>e.classList.remove('active'));document.querySelectorAll('#tab-config .filter-pill').forEach(b=>b.classList.remove('active'));document.getElementById('sub-'+subId).classList.add('active');btn.classList.add('active');if(subId==='metas')renderChart();if(subId==='manut')renderMaint()}
+
+  document.getElementById('entry-form').addEventListener('submit',e=>{e.preventDefault();const uber=parseFloat(document.getElementById('in-uber').value)||0,app99=parseFloat(document.getElementById('in-99').value)||0,outros=parseFloat(document.getElementById('in-outros').value)||0,km=parseFloat(document.getElementById('in-km').value)||0,hours=parseFloat(document.getElementById('in-hours').value)||0,acc=parseInt(document.getElementById('in-accepted').value)||0,comp=parseInt(document.getElementById('in-completed').value)||0,fuelType=document.getElementById('in-fuel-type').value,fuel1=parseFloat(document.getElementById('in-fuel').value)||0,fuelVol=parseFloat(document.getElementById('in-fuel-vol').value)||0,secType=fuelType==='GNV'?document.getElementById('in-sec-type').value:'',secFuel=fuelType==='GNV'?(parseFloat(document.getElementById('in-sec-fuel').value)||0):0,secVol=fuelType==='GNV'?(parseFloat(document.getElementById('in-sec-vol').value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             )||0):0,fuel=fuel1+secFuel,extra=parseFloat(document.getElementById('in-extra').value)||0,date=document.getElementById('in-date').value,gross=uber+app99+outros,wearCost=km*config.maintPerKm,totalCost=fuel+extra+wearCost+config.fixedPerDay,net=gross-totalCost;entries.unshift({id:Date.now(),date,uber,app99,outros,gross,km,hours,acc,comp,fuelType,fuel1,fuelVol,secType,secFuel,secVol,fuel,extra,wearCost,fixedCost:config.fixedPerDay,totalCost,net});entries.sort((a,b)=>b.date.localeCompare(a.date));localStorage.setItem(STORAGE_ENTRIES,JSON.stringify(entries));e.target.reset();document.getElementById('in-date').value=getTodayISO();updateFuelUnitLabel();renderAll();showToast('Expediente salvo!');switchTab('inicio',document.querySelectorAll('.nav-btn')[0])});
 function formatVehicleBadge(){const v=(config.vehicleName||"").trim(),y=(config.vehicleYear||"").trim();if(!v&&!y)return"+ Definir veículo";return y?`${v} • ${y}`:v}
-function loadConfigInputs(){document.getElementById('car-badge-text').textContent=formatVehicleBadge();document.getElementById('cfg-vehicle').value=config.vehicleName||"";document.getElementById('cfg-year').value=config.vehicleYear||"";document.getElementById('cfg-maint').value=config.maintPerKm;document.getElementById('cfg-fixed').value=config.fixedPerDay;document.getElementById('cfg-meta-dia').value=config.metaDia;document.getElementById('cfg-meta-sem').value=config.metaSem;document.getElementById('cfg-meta-mes').value=config.metaMes}
+function loadConfigInputs(){document.getElementById('car-badge-text').textContent=formatVehicleBadge();document.getElementById('cfg-vehicle').value=config.vehicleName||"";document.getElementById('cfg-year').value=config.vehicleYear||"";document.getElementById('cfg-maint').value=config.maintPerKm;document.getElementById('cfg-fixed').value=config.fixedPerDay;document.getElementById('cfg-meta-dia').value=config.metaDia;document.getElementById('cfg-meta-sem').value=config.metaSem;document.getElementById('cfg-meta-mes').value=config.metaMes;document.getElementById('cfg-oil-int').value=config.oilInt;document.getElementById('cfg-gnv-int').value=config.gnvInt;document.getElementById('cfg-brake-int').value=config.brakeInt;document.getElementById('calc-state').value=config.calcState||"RJ";document.getElementById('calc-cat').value=config.calcCat||"GNV_RJ";document.getElementById('calc-fipe').value=config.calcFipe||"";document.getElementById('calc-annual').value=config.calcAnnual||"";document.getElementById('calc-days').value=config.calcDays||24}
 function editVehicleName(){const m=document.getElementById('vehicle-modal'),inp=document.getElementById('modal-vehicle-input');inp.value=config.vehicleName||"";document.getElementById('modal-year-input').value=config.vehicleYear||"";m.classList.add('show');setTimeout(()=>inp.focus(),100)}
 function closeVehicleModal(){document.getElementById('vehicle-modal').classList.remove('show')}
-function saveVehicleModal(){config.vehicleName=document.getElementById('modal-vehicle-input').value.trim();config.vehicleYear=document.getElementById('modal-year-input').value.trim();localStorage.setItem(STORAGE_CONFIG,JSON.stringify(config));loadConfigInputs();closeVehicleModal();showToast(config.vehicleName?"Veículo atualizado!":"Veículo removido")}
-document.getElementById('config-form').addEventListener('submit',e=>{e.preventDefault();config.vehicleName=document.getElementById('cfg-vehicle').value.trim();config.vehicleYear=document.getElementById('cfg-year').value.trim();config.maintPerKm=parseFloat(document.getElementById('cfg-maint').value)||0;config.fixedPerDay=parseFloat(document.getElementById('cfg-fixed').value)||0;config.metaDia=parseFloat(document.getElementById('cfg-meta-dia').value)||1;config.metaSem=parseFloat(document.getElementById('cfg-meta-sem').value)||1;config.metaMes=parseFloat(document.getElementById('cfg-meta-mes').value)||1;localStorage.setItem(STORAGE_CONFIG,JSON.stringify(config));loadConfigInputs();renderAll();showToast('Configurações salvas!')});
+function saveVehicleModal(){config.vehicleName=document.getElementById('modal-vehicle-input').value.trim();config.vehicleYear=document.getElementById('modal-year-input').value.trim();localStorage.setItem(STORAGE_CONFIG,JSON.stringify(config));loadConfigInputs();calcSmartIPVA();closeVehicleModal();showToast(config.vehicleName?"Veículo atualizado!":"Veículo removido")}
+document.getElementById('config-form').addEventListener('submit',e=>{e.preventDefault();config.vehicleName=document.getElementById('cfg-vehicle').value.trim();config.vehicleYear=document.getElementById('cfg-year').value.trim();config.maintPerKm=parseFloat(document.getElementById('cfg-maint').value)||0;config.fixedPerDay=parseFloat(document.getElementById('cfg-fixed').value)||0;localStorage.setItem(STORAGE_CONFIG,JSON.stringify(config));loadConfigInputs();calcSmartIPVA();renderAll();showToast('Configurações salvas!')});
+function saveMetasOnly(){config.metaDia=parseFloat(document.getElementById('cfg-meta-dia').value)||1;config.metaSem=parseFloat(document.getElementById('cfg-meta-sem').value)||1;config.metaMes=parseFloat(document.getElementById('cfg-meta-mes').value)||1;localStorage.setItem(STORAGE_CONFIG,JSON.stringify(config));renderDashboard();showToast('Metas atualizadas!')}
+function calcSmartIPVA(){const yr=parseInt(document.getElementById('cfg-year').value)||parseInt(config.vehicleYear)||0,st=document.getElementById('calc-state').value,cat=document.getElementById('calc-cat').value,fipe=parseFloat(document.getElementById('calc-fipe').value)||0,ann=parseFloat(document.getElementById('calc-annual').value)||0,days=Math.max(1,parseInt(document.getElementById('calc-days').value)||24),curYr=new Date().getFullYear(),age=yr>1950?(curYr-yr):0,exemptLimit=(st==='RJ'||st==='ES_RS_BA')?15:20,isExempt=(yr>1950&&age>=exemptLimit)||cat==='ISENTO';let rate=0.04;if(cat==='GNV_RJ')rate=0.015;else if(cat==='MOTO')rate=0.02;else if(cat==='ISENTO')rate=0;const ipva=isExempt?0:(fipe*rate),totalYr=ipva+ann,daily=totalYr/(days*12);lastSuggestedFixed=parseFloat(daily.toFixed(2));const box=document.getElementById('ipva-summary');let html=isExempt&&yr>1950?`<div class="exempt-badge">ISENTO DE IPVA (${age} anos)</div><br>`:'';html+=`IPVA Estimado: <strong>${formatBRL(ipva)}/ano</strong> (${isExempt?'0%':(rate*100).toFixed(1).replace('.',',')+'%'})<br>Total Anual (IPVA + Seguro/Vist.): <strong>${formatBRL(totalYr)}</strong><br><span style="color:var(--green);font-size:13px">Custo Fixo Sugerido: <strong>${formatBRL(daily)} / dia</strong></span>`;box.innerHTML=html}
+function applySmartCost(){calcSmartIPVA();config.calcState=document.getElementById('calc-state').value;config.calcCat=document.getElementById('calc-cat').value;config.calcFipe=document.getElementById('calc-fipe').value;config.calcAnnual=document.getElementById('calc-annual').value;config.calcDays=parseInt(document.getElementById('calc-days').value)||24;config.fixedPerDay=lastSuggestedFixed;document.getElementById('cfg-fixed').value=lastSuggestedFixed;localStorage.setItem(STORAGE_CONFIG,JSON.stringify(config));showToast(`Custo fixo ajustado para ${formatBRL(lastSuggestedFixed)}/dia!`)}
+function saveMaintIntervals(){config.oilInt=parseInt(document.getElementById('cfg-oil-int').value)||5000;config.gnvInt=parseInt(document.getElementById('cfg-gnv-int').value)||10000;config.brakeInt=parseInt(document.getElementById('cfg-brake-int').value)||20000;localStorage.setItem(STORAGE_CONFIG,JSON.stringify(config));renderMaint()}
+function renderMaint(){const totKm=entries.reduce((s,i)=>s+i.km,0);document.getElementById('maint-total-km').textContent=`${totKm.toFixed(0)} km totais`;[['oil',config.oilInt,config.oilBaseKm],['gnv',config.gnvInt,config.gnvBaseKm],['brake',config.brakeInt,config.brakeBaseKm]].forEach(([k,intv,base])=>{const used=Math.max(0,totKm-(base||0)),pct=Math.min(100,Math.round((used/intv)*100)),bar=document.getElementById(k+'-bar');document.getElementById(k+'-status').textContent=`${used.toFixed(0)} / ${intv} km`;bar.style.width=pct+'%';if(pct>=90)bar.style.background='var(--red)';else if(pct>=75)bar.style.background='var(--amber)'})}
+function resetMaint(k){if(!confirm('Zerar contador desta manutenção?'))return;const totKm=entries.reduce((s,i)=>s+i.km,0);config[k+'BaseKm']=totKm;localStorage.setItem(STORAGE_CONFIG,JSON.stringify(config));renderMaint();showToast('Contador zerado!')}
 function deleteEntry(id){if(!confirm('Apagar este registro?'))return;entries=entries.filter(i=>i.id!==id);localStorage.setItem(STORAGE_ENTRIES,JSON.stringify(entries));renderAll();showToast('Registro apagado.')}
 function setDashPeriod(p,btn){currentDashPeriod=p;document.querySelectorAll('#tab-inicio .filter-pill').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderDashboard()}
 function filterEntriesByPeriod(p){const t=getTodayISO(),n=new Date(t+'T12:00:00');return entries.filter(i=>{if(p==='todos')return true;if(p==='hoje')return i.date===t;const d=new Date(i.date+'T12:00:00');if(p==='semana'){const s=new Date(n);s.setDate(n.getDate()-n.getDay());return d>=s&&d<=n}if(p==='mes')return i.date.slice(0,7)===t.slice(0,7);return true})}
-function renderAll(){renderDashboard();renderTable();renderChart()}
-function renderDashboard(){const list=filterEntriesByPeriod(currentDashPeriod),sum=list.reduce((a,c)=>{a.gross+=c.gross;a.cost+=c.totalCost;a.net+=c.net;a.km+=c.km;a.hours+=c.hours;a.acc+=c.acc;a.comp+=c.comp;a.uber+=c.uber;a.app99+=c.app99;a.outros+=c.outros;a.fuel+=(c.fuel||0);if(c.fuelVol&&c.fuelVol>0){a.kmWithVol+=c.km;a.fuelVol+=c.fuelVol}return a},{gross:0,cost:0,net:0,km:0,hours:0,acc:0,comp:0,uber:0,app99:0,outros:0,fuel:0,kmWithVol:0,fuelVol:0}),netEl=document.getElementById('dash-net');netEl.textContent=formatBRL(sum.net);netEl.classList.toggle('negative',sum.net<0);document.getElementById('dash-gross').textContent=formatBRL(sum.gross);document.getElementById('dash-cost').textContent=formatBRL(sum.cost);document.getElementById('dash-uber').textContent=formatBRL(sum.uber);document.getElementById('dash-99').textContent=formatBRL(sum.app99);document.getElementById('dash-outros').textContent=formatBRL(sum.outros);const rKm=sum.km>0?sum.gross/sum.km:0,rH=sum.hours>0?sum.net/sum.hours:0,rate=sum.acc>0?Math.round((sum.comp/sum.acc)*100):0,fuelRkm=sum.km>0?sum.fuel/sum.km:0,avgEff=sum.fuelVol>0?sum.kmWithVol/sum.fuelVol:0;document.getElementById('dash-rkm').textContent=formatBRL(rKm);document.getElementById('dash-rh').textContent=formatBRL(rH);document.getElementById('dash-rate').textContent=rate+'%';document.getElementById('dash-routes-sub').textContent=`${sum.comp}/${sum.acc} Rotas`;document.getElementById('dash-fuel-rkm').textContent=formatBRL(fuelRkm);document.getElementById('dash-avg-eff').textContent=avgEff>0?`${avgEff.toFixed(1).replace('.',',')} km/un`:'--';document.getElementById('dash-total-km').textContent=`${sum.km.toFixed(0)} km`;updateGoalBar('dia',filterEntriesByPeriod('hoje').reduce((s,i)=>s+i.net,0),config.metaDia);updateGoalBar('sem',filterEntriesByPeriod('semana').reduce((s,i)=>s+i.net,0),config.metaSem);updateGoalBar('mes',filterEntriesByPeriod('mes').reduce((s,i)=>s+i.net,0),config.metaMes)}
+function renderAll(){renderDashboard();renderTable();renderChart();renderMaint()}
+
+  function renderDashboard(){const list=filterEntriesByPeriod(currentDashPeriod),sum=list.reduce((a,c)=>{a.gross+=c.gross;a.cost+=c.totalCost;a.net+=c.net;a.km+=c.km;a.hours+=c.hours;a.acc+=c.acc;a.comp+=c.comp;a.uber+=c.uber;a.app99+=c.app99;a.outros+=c.outros;a.fuel+=(c.fuel||0);if(c.fuelVol&&c.fuelVol>0){a.kmWithVol+=c.km;a.fuelVol+=c.fuelVol}return a},{gross:0,cost:0,net:0,km:0,hours:0,acc:0,comp:0,uber:0,app99:0,outros:0,fuel:0,kmWithVol:0,fuelVol:0}),netEl=document.getElementById('dash-net');netEl.textContent=formatBRL(sum.net);netEl.classList.toggle('negative',sum.net<0);document.getElementById('dash-gross').textContent=formatBRL(sum.gross);document.getElementById('dash-cost').textContent=formatBRL(sum.cost);document.getElementById('dash-uber').textContent=formatBRL(sum.uber);document.getElementById('dash-99').textContent=formatBRL(sum.app99);document.getElementById('dash-outros').textContent=formatBRL(sum.outros);const rKm=sum.km>0?sum.gross/sum.km:0,rH=sum.hours>0?sum.net/sum.hours:0,rate=sum.acc>0?Math.round((sum.comp/sum.acc)*100):0,fuelRkm=sum.km>0?sum.fuel/sum.km:0,avgEff=sum.fuelVol>0?sum.kmWithVol/sum.fuelVol:0;document.getElementById('dash-rkm').textContent=formatBRL(rKm);document.getElementById('dash-rh').textContent=formatBRL(rH);document.getElementById('dash-rate').textContent=rate+'%';document.getElementById('dash-routes-sub').textContent=`${sum.comp}/${sum.acc} Rotas`;document.getElementById('dash-fuel-rkm').textContent=formatBRL(fuelRkm);document.getElementById('dash-avg-eff').textContent=avgEff>0?`${avgEff.toFixed(1).replace('.',',')} km/un`:'--';document.getElementById('dash-total-km').textContent=`${sum.km.toFixed(0)} km`;updateGoalBar('dia',filterEntriesByPeriod('hoje').reduce((s,i)=>s+i.net,0),config.metaDia);updateGoalBar('sem',filterEntriesByPeriod('semana').reduce((s,i)=>s+i.net,0),config.metaSem);updateGoalBar('mes',filterEntriesByPeriod('mes').reduce((s,i)=>s+i.net,0),config.metaMes)}
 function updateGoalBar(k,cur,tgt){const pct=Math.max(0,Math.min(100,Math.round((cur/tgt)*100)));document.getElementById(`lbl-meta-${k}`).textContent=formatBRL(tgt);document.getElementById(`pct-meta-${k}`).textContent=`${pct}% (${formatBRL(cur)})`;document.getElementById(`bar-meta-${k}`).style.width=pct+'%'}
-function renderTable(){const tb=document.getElementById('history-tbody');document.getElementById('table-count').textContent=`${entries.length} dias`;if(entries.length===0){tb.innerHTML=`<tr><td colspan="13" style="text-align:center;color:var(--text-muted);padding:24px">Nenhum lançamento ainda.</td></tr>`;return}tb.innerHTML=entries.map(i=>{const[y,m,d]=i.date.split('-'),ft=i.fuelType||'GNV',u=ft==='GNV'?'m³':(ft==='Misto'?'un':'L'),eff=(i.fuelVol&&i.fuelVol>0&&i.km>0)?`${(i.km/i.fuelVol).toFixed(1).replace('.',',')} km/${u}`:'--',fRkm=i.km>0?formatBRL((i.fuel||0)/i.km):'R$ 0,00',rKm=i.km>0?formatBRL(i.gross/i.km):'R$ 0,00',nc=i.net>=0?'var(--green)':'var(--red)';return`<tr><td><strong>${d}/${m}</strong></td><td style="color:var(--green);font-weight:700">${formatBRL(i.gross)}</td><td style="color:var(--text-muted);font-size:11px">U:${i.uber.toFixed(0)} | 99:${i.app99.toFixed(0)} | O:${i.outros.toFixed(0)}</td><td><span class="fuel-badge">${ft}</span> ${formatBRL(i.fuel||0)}</td><td style="color:#60A5FA;font-weight:600">${eff}</td><td style="color:var(--amber);font-weight:600">${fRkm}</td><td style="color:var(--red)">${formatBRL(i.totalCost)}</td><td style="color:${nc};font-weight:800">${formatBRL(i.net)}</td><td>${i.km} km</td><td>${rKm}</td><td>${i.hours}h</td><td>${i.comp}/${i.acc}</td><td><button class="btn btn-danger" onclick="deleteEntry(${i.id})">Apagar</button></td></tr>`}).join('')}
-function renderChart(){const ch=document.getElementById('weekly-chart'),l7=[...entries].slice(0,7).reverse();if(l7.length===0){ch.innerHTML=`<div style="width:100%;text-align:center;color:var(--text-muted);font-size:12px;align-self:center">Lance seu primeiro dia para ver o gráfico.</div>`;return}const mx=Math.max(...l7.map(i=>i.gross),100);ch.innerHTML=l7.map(i=>{const[y,m,d]=i.date.split('-'),hg=Math.max(4,Math.round((i.gross/mx)*100)),hn=Math.max(4,Math.round((Math.max(0,i.net)/mx)*100));return`<div class="bar-col"><div class="bars-pair"><div class="bar" style="height:${hg}px;background:var(--blue)"></div><div class="bar" style="height:${hn}px;background:var(--green)"></div></div><div class="bar-label">${d}/${m}</div></div>`}).join('')}
-function exportCSV(){if(entries.length===0)return alert('Sem dados.');let csv='Data;Uber;99;Outros;Bruto;Combustivel_Tipo;Combustivel_Valor;Volume;Rendimento;Combustivel_KM;Extras;Desgaste_KM;Custo_Fixo;Custos_Totais;Lucro_Liquido;KM;Horas;Aceitas;Finalizadas\n';entries.forEach(i=>{const eff=(i.fuelVol&&i.fuelVol>0)?(i.km/i.fuelVol).toFixed(2):'0',fRkm=i.km>0?((i.fuel||0)/i.km).toFixed(2):'0';csv+=`${i.date};${i.uber};${i.app99};${i.outros};${i.gross};${i.fuelType||'GNV'};${i.fuel||0};${i.fuelVol||0};${eff};${fRkm};${i.extra};${i.wearCost.toFixed(2)};${i.fixedCost};${i.totalCost.toFixed(2)};${i.net.toFixed(2)};${i.km};${i.hours};${i.acc};${i.comp}\n`});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download=`relatorio_cobalt_${getTodayISO()}.csv`;a.click()}
+function renderTable(){const tb=document.getElementById('history-tbody');document.getElementById('table-count').textContent=`${entries.length} dias`;if(entries.length===0){tb.innerHTML=`<tr><td colspan="13" style="text-align:center;color:var(--text-muted);padding:24px">Nenhum lançamento ainda.</td></tr>`;return}tb.innerHTML=entries.map(i=>{const[y,m,d]=i.date.split('-'),ft=i.fuelType||'GNV',u=ft==='GNV'?'m³':'L',eff=(i.fuelVol&&i.fuelVol>0&&i.km>0)?`${(i.km/i.fuelVol).toFixed(1).replace('.',',')} km/${u}`:'--',secTxt=(i.secFuel&&i.secFuel>0)?` + ${i.secType} ${formatBRL(i.secFuel)}`:'',fRkm=i.km>0?formatBRL((i.fuel||0)/i.km):'R$ 0,00',rKm=i.km>0?formatBRL(i.gross/i.km):'R$ 0,00',nc=i.net>=0?'var(--green)':'var(--red)';return`<tr><td><strong>${d}/${m}</strong></td><td style="color:var(--green);font-weight:700">${formatBRL(i.gross)}</td><td style="color:var(--text-muted);font-size:11px">U:${i.uber.toFixed(0)} | 99:${i.app99.toFixed(0)} | O:${i.outros.toFixed(0)}</td><td><span class="fuel-badge">${ft}</span> ${formatBRL(i.fuel||0)}<span style="font-size:10px;color:var(--text-muted)">${secTxt}</span></td><td style="color:#60A5FA;font-weight:600">${eff}</td><td style="color:var(--amber);font-weight:600">${fRkm}</td><td style="color:var(--red)">${formatBRL(i.totalCost)}</td><td style="color:${nc};font-weight:800">${formatBRL(i.net)}</td><td>${i.km} km</td><td>${rKm}</td><td>${i.hours}h</td><td>${i.comp}/${i.acc}</td><td><button class="btn btn-danger" onclick="deleteEntry(${i.id})">Apagar</button></td></tr>`}).join('')}
+
+  function renderChart(){const ch=document.getElementById('weekly-chart'),l7=[...entries].slice(0,7).reverse();if(l7.length===0){ch.innerHTML=`<div style="width:100%;text-align:center;color:var(--text-muted);font-size:12px;align-self:center">Lance seu primeiro dia para ver o gráfico.</div>`;return}const mx=Math.max(...l7.map(i=>i.gross),100);ch.innerHTML=l7.map(i=>{const[y,m,d]=i.date.split('-'),hg=Math.max(4,Math.round((i.gross/mx)*100)),hn=Math.max(4,Math.round((Math.max(0,i.net)/mx)*100));return`<div class="bar-col"><div class="bars-pair"><div class="bar" style="height:${hg}px;background:var(--blue)"></div><div class="bar" style="height:${hn}px;background:var(--green)"></div></div><div class="bar-label">${d}/${m}</div></div>`}).join('')}
+function exportCSV(){if(entries.length===0)return alert('Sem dados.');let csv='Data;Uber;99;Outros;Bruto;Combustivel_Tipo;Combustivel_Valor;Volume;Combustivel_Secundario;Valor_Secundario;Rendimento;Combustivel_KM;Extras;Desgaste_KM;Custo_Fixo;Custos_Totais;Lucro_Liquido;KM;Horas;Aceitas;Finalizadas\n';entries.forEach(i=>{const eff=(i.fuelVol&&i.fuelVol>0)?(i.km/i.fuelVol).toFixed(2):'0',fRkm=i.km>0?((i.fuel||0)/i.km).toFixed(2):'0';csv+=`${i.date};${i.uber};${i.app99};${i.outros};${i.gross};${i.fuelType||'GNV'};${i.fuel1||i.fuel||0};${i.fuelVol||0};${i.secType||''};${i.secFuel||0};${eff};${fRkm};${i.extra};${i.wearCost.toFixed(2)};${i.fixedCost};${i.totalCost.toFixed(2)};${i.net.toFixed(2)};${i.km};${i.hours};${i.acc};${i.comp}\n`});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download=`relatorio_motorista_${getTodayISO()}.csv`;a.click()}
 function exportJSON(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({config,entries},null,2)],{type:'application/json'}));a.download=`backup_driverpro_${getTodayISO()}.json`;a.click()}
-function importJSON(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{const p=JSON.parse(ev.target.result);if(p.entries){entries=p.entries;localStorage.setItem(STORAGE_ENTRIES,JSON.stringify(entries))}if(p.config){config=p.config;localStorage.setItem(STORAGE_CONFIG,JSON.stringify(config));loadConfigInputs()}renderAll();showToast('Backup restaurado!')}catch(err){alert('Arquivo inválido.')}};r.readAsText(f)}
+function importJSON(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{const p=JSON.parse(ev.target.result);if(p.entries){entries=p.entries;localStorage.setItem(STORAGE_ENTRIES,JSON.stringify(entries))}if(p.config){config=Object.assign(config,p.config);localStorage.setItem(STORAGE_CONFIG,JSON.stringify(config));loadConfigInputs();calcSmartIPVA()}renderAll();showToast('Backup restaurado!')}catch(err){alert('Arquivo inválido.')}};r.readAsText(f)}
 </script>
 </body>
 </html>
