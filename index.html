@@ -70,6 +70,12 @@ td{padding:11px 12px;border-bottom:1px solid rgba(51,65,85,.5)}
 .nav-btn.active{color:var(--green)}
 #toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-100px);background:var(--green);color:#06281E;padding:10px 20px;border-radius:999px;font-weight:700;font-size:13px;z-index:999;transition:transform .3s ease}
 #toast.show{transform:translateX(-50%) translateY(0)}
+  .modal-overlay{position:fixed;inset:0;background:rgba(2,6,23,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;z-index:200;animation:fadeIn .2s ease}
+.modal-overlay.show{display:flex}
+.modal-box{background:var(--bg-card);border:1px solid var(--border);border-radius:20px;padding:20px;width:100%;max-width:380px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.modal-title{font-size:17px;font-weight:800;color:var(--text-main);margin-bottom:4px}
+.modal-sub{font-size:12px;color:var(--text-muted);margin-bottom:14px;line-height:1.4}
+.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 </style>
 </head>
 <body>
