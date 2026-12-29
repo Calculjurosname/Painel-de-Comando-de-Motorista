@@ -106,9 +106,15 @@ td{padding:11px 12px;border-bottom:1px solid rgba(51,65,85,.5)}
       <div class="hero-value" id="dash-net">R$ 0,00</div>
       <div class="hero-split">
         <div class="mini-box gross"><span>Faturamento Bruto</span><strong id="dash-gross">R$ 0,00</strong></div>
-        <div class="mini-box cost"><span>Custos + Desgaste</span><strong id="dash-cost">R$ 0,00</strong></div>
+                <div class="mini-box cost"><span>Custos Totais</span><strong id="dash-cost">R$ 0,00</strong></div>
       </div>
-    </div>
+      <div id="dash-cost-breakdown" style="margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.2);font-size:11px;line-height:1.65;color:var(--text-muted)">
+        • Combustível: <strong style="color:var(--text-main)">R$ 0,00</strong><br>
+        • Manutenção/Desgaste: <strong style="color:var(--text-main)">R$ 0,00</strong><br>
+        • Custo Fixo (IPVA/Seguro/GNV): <strong style="color:var(--text-main)">R$ 0,00</strong><br>
+        • Extras / Outros: <strong style="color:var(--text-main)">R$ 0,00</strong><br>
+        <span style="color:var(--red);font-weight:700">• Soma Total: R$ 0,00</span>
+      </div>
     
         <div class="kpi-grid">
       <div class="kpi-item"><strong id="dash-rkm">R$ 0,00</strong><span>Bruto / KM</span></div>
