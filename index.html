@@ -109,16 +109,28 @@ td{padding:11px 12px;border-bottom:1px solid rgba(51,65,85,.5)}
         <div class="mini-box cost"><span>Custos + Desgaste</span><strong id="dash-cost">R$ 0,00</strong></div>
       </div>
     </div>
-    <div class="kpi-grid">
+    
+        <div class="kpi-grid">
       <div class="kpi-item"><strong id="dash-rkm">R$ 0,00</strong><span>Bruto / KM</span></div>
-      <div class="kpi-item"><strong id="dash-rh">R$ 0,00</strong><span>Líquido / Hora</span></div>
-      <div class="kpi-item"><strong id="dash-rate">0%</strong><span id="dash-routes-sub">0/0 Rotas</span></div>
+      <div class="kpi-item"><strong id="dash-net-rkm" style="color:var(--green)">R$ 0,00</strong><span>Líquido / KM</span></div>
+      <div class="kpi-item"><strong id="dash-totcost-rkm" style="color:var(--red)">R$ 0,00</strong><span>Custo Total / KM</span></div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-item"><strong id="dash-gross-rh">R$ 0,00</strong><span>Bruto / Hora</span></div>
+      <div class="kpi-item"><strong id="dash-rh" style="color:var(--green)">R$ 0,00</strong><span>Líquido / Hora</span></div>
+      <div class="kpi-item"><strong id="dash-ticket">R$ 0,00</strong><span id="dash-routes-sub">0/0 Rotas (0%)</span></div>
     </div>
     <div class="kpi-grid">
       <div class="kpi-item"><strong id="dash-fuel-rkm" style="color:var(--amber)">R$ 0,00</strong><span>Combust. / KM</span></div>
       <div class="kpi-item"><strong id="dash-avg-eff" style="color:#60A5FA">--</strong><span>Média Consumo</span></div>
       <div class="kpi-item"><strong id="dash-total-km">0 km</strong><span>KM Rodado</span></div>
     </div>
+    <div class="kpi-grid">
+      <div class="kpi-item"><strong id="dash-fuel-total" style="color:var(--amber)">R$ 0,00</strong><span>Gasto Combust.</span></div>
+      <div class="kpi-item"><strong id="dash-fuel-unitcost">R$ 0,00</strong><span>Custo / un (m³/L)</span></div>
+      <div class="kpi-item"><strong id="dash-fuel-unitnet" style="color:var(--green)">R$ 0,00</strong><span>Lucro / un (m³/L)</span></div>
+    </div>
+
     <div class="card">
       <div class="card-title">Ganhos por Plataforma</div>
       <div class="kpi-grid" style="margin-bottom:0">
