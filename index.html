@@ -286,10 +286,11 @@ td{padding:11px 12px;border-bottom:1px solid rgba(51,65,85,.5)}
             <div><label>Modelo (Carro/Moto)</label><input type="text" id="cfg-vehicle" placeholder="Ex: Cobalt 1.8 LTZ" /></div>
             <div><label>Ano</label><input type="number" id="cfg-year" placeholder="2017" oninput="calcSmartIPVA()" /></div>
           </div>
-          <div class="form-row form-group">
-            <div><label>Manutenção/Desgaste (R$/km)</label><input type="number" step="0.01" id="cfg-maint" required /></div>
-            <div><label>Custo Fixo/Dia (IPVA/Seguro)</label><input type="number" step="0.01" id="cfg-fixed" required /></div>
+                    <div class="form-row form-group">
+            <div><label>Manutenção/Desgaste (R$/km)</label><input type="text" inputmode="numeric" id="cfg-maint" oninput="maskMoney(this)" required /></div>
+            <div><label>Custo Fixo/Dia (IPVA/Seguro)</label><input type="text" inputmode="numeric" id="cfg-fixed" oninput="maskMoney(this)" required /></div>
           </div>
+
           <button type="submit" class="btn btn-primary">Salvar Configurações</button>
         </div>
       </form>
